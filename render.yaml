@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ecommerce-api
+    env: python
+    region: oregon
+    plan: starter
+
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn config.wsgi:application"
+
+    autoDeploy: true
+
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10
+      - key: WEB_CONCURRENCY
+        value: 3
